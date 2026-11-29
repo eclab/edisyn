@@ -76,7 +76,9 @@ public class KawaiK5 extends Synth
     public static final int[] MINOR_SECOND_HARMONICS = { 17, 34, 68 };
     public static final int[] MINOR_THIRD_HARMONICS = { 19, 38, 76 };
     public static final int[] MAJOR_SIXTH_HARMONICS = { 27, 54, 108 };
-    
+
+    //internal constants
+    private static final int K5M_PAUSE = 500; //k5m is slow so 500 msec delay needed after sysex patch send
     
     public KawaiK5()
         {
@@ -2211,7 +2213,7 @@ public class KawaiK5 extends Synth
         // BEFORE we change the patch or else it won't get
         // properly loaded into the patch.  I cannot explain it.  And it's a lot!
                                 
-        simplePause(400);  // think this is the right amount -- 300 won't cut it
+        simplePause(K5M_PAUSE);  // think this is the right amount -- 300 won't cut it
 
         performChangePatch(model);     // do it at the end AND start here, as opposed to doSendtoPatch, which does it first.  We need to be at the end for the Kawai K4.
         }
@@ -2228,7 +2230,7 @@ public class KawaiK5 extends Synth
             // BEFORE we change the patch to SID-12 or else it won't get
             // properly loaded into the patch.  I cannot explain it.  And it's a lot!
                         
-            simplePause(400);  // think this is the right amount -- 300 won't cut it
+            simplePause(K5M_PAUSE);  // think this is the right amount -- 300 won't cut it
 
             Model tempModel = buildModel();
             tempModel.set("bank", 3);
@@ -2457,7 +2459,8 @@ public class KawaiK5 extends Synth
 
     public int getPauseAfterChangePatch() { return 10; }
     public int getPauseAfterSendOneParameter() { return 30; }  // Sad, needs 30ms
- 
+    public int getPauseAfterSendAllParameters() { return K5M_PAUSE; }
+
     public void changePatch(Model tempModel)
         {
         byte BB = (byte)tempModel.get("bank");
